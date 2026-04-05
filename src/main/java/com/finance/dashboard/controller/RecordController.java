@@ -68,13 +68,15 @@ public class RecordController {
 
     @GetMapping("/search")
     public ResponseEntity<Page<RecordResponseDTO>> searchRecords(
-            @RequestParam String q,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "date") String sortBy,
             @RequestParam(defaultValue = "desc") String dir) {
+        String searchTerm = q != null ? q : keyword;
         return ResponseEntity.ok(
-                recordService.getPagedRecords(null, null, null, null, q, page, size, sortBy, dir));
+                recordService.getPagedRecords(null, null, null, null, searchTerm, page, size, sortBy, dir));
     }
 
     @PutMapping("/{id}")

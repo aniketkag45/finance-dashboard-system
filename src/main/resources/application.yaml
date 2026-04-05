@@ -1,8 +1,10 @@
 spring:
   application:
     name: dashboard
+  config:
+    import: optional:file:.env[.properties]
   profiles:
-    active: ${SPRING_PROFILES_ACTIVE:postgres}
+    active: ${SPRING_PROFILES_ACTIVE:h2}
   jpa:
     hibernate:
       ddl-auto: update
@@ -11,4 +13,6 @@ app:
   rate-limit:
     capacity: 60
     refill-minutes: 1
-    
+jwt:
+  secret: ${JWT_SECRET:change-me-to-a-long-random-secret-at-least-32-characters}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
