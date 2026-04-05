@@ -115,6 +115,17 @@ docker-compose up
 
 The application starts on `http://localhost:8080`
 
+## Swagger / OpenAPI
+
+Swagger UI is enabled for this project.
+
+- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+Notes:
+- Start the application first (`mvn spring-boot:run`) before opening Swagger UI.
+- Public documentation endpoints are allowed in security config, so Swagger UI can be opened without JWT.
+
 ## Default Endpoints
 
 ### Authentication
@@ -265,6 +276,32 @@ dashboard/
 - Soft-deleted records are excluded from all list and dashboard views.
 - Search accepts either `q` or `keyword`.
 - The project prefers correctness and clarity over unnecessary complexity.
+
+## Assignment Mapping (Evaluator Quick View)
+
+This project is aligned with the Finance Data Processing and Access Control Backend assignment as follows:
+
+| Assignment Requirement | Implementation in This Project |
+|---|---|
+| 1. User and Role Management | `POST /users`, `GET /users`, `PATCH /users/{id}/status`; roles: ADMIN, ANALYST, VIEWER; active/inactive user status supported |
+| 2. Financial Records Management | Full CRUD via `/records`; supports type/category/date/amount filtering, pagination, and search |
+| 3. Dashboard Summary APIs | `/dashboard/summary`, `/dashboard/recent`, `/dashboard/trends/monthly` provide aggregate and trend data |
+| 4. Access Control Logic | Enforced in Spring Security with role-based endpoint authorization and JWT-authenticated requests |
+| 5. Validation and Error Handling | DTO validation, structured error responses, and HTTP status codes for invalid/unauthorized operations |
+| 6. Data Persistence | PostgreSQL used for runtime data persistence; H2 in-memory profile used for tests and quick local fallback |
+
+Optional enhancements implemented in this submission:
+- JWT authentication (`/auth/login` + Bearer tokens)
+- Pagination and search APIs
+- Soft delete for records
+- Rate limiting (per IP)
+- Unit/integration tests
+- Swagger/OpenAPI documentation
+
+Tradeoffs and practical choices:
+- Tests use H2 for speed and isolation instead of a shared external PostgreSQL instance.
+- Runtime uses PostgreSQL to reflect real-world persistence behavior.
+- Security is stateless JWT-based API auth (no HTTP session, no Basic auth).
 
 ## Requirements Checklist ✅
 
