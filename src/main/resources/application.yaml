@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: dashboard
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+app:
+  rate-limit:
+    capacity: 60
+    refill-minutes: 1
+    
